@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề luyện tập Địa lí</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 25px;
+}
+
+.header {
+    background: linear-gradient(135deg, #087e8b, #2563eb);
+    color: white;
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+}
+
+.header h1 {
+    margin-top: 0;
+}
+
+.progress-box {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #0d9488;
+    transition: 0.3s;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #0000000d;
+}
+
+.section {
+    color: #0d9488;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.question-number {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.question {
+    font-size: 19px;
+    line-height: 1.6;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.material {
+    background: #f8fafc;
+    border-left: 4px solid #0d9488;
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    white-space: pre-line;
+}
+
+.option {
+    display: block;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: 0.2s;
+    line-height: 1.5;
+}
+
+.option:hover {
+    background: #f0fdfa;
+    border-color: #0d9488;
+}
+
+.option input {
+    margin-right: 10px;
+}
+
+.option.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #166534;
+}
+
+.option.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+}
+
+.tf-row {
+    border: 1px solid #cbd5e1;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 13px 0;
+}
+
+.tf-text {
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.tf-options {
+    display: flex;
+    gap: 10px;
+}
+
+.tf-options label {
+    padding: 8px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.tf-options input {
+    margin-right: 5px;
+}
+
+.tf-row.correct {
+    border: 2px solid #16a34a;
+    background: #f0fdf4;
+}
+
+.tf-row.wrong {
+    border: 2px solid #dc2626;
+    background: #fef2f2;
+}
+
+input.short-answer {
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+button {
+    border: none;
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+.submit-btn {
+    background: #0d9488;
+    color: white;
+}
+
+.next-btn {
+    background: #2563eb;
+    color: white;
+    display: none;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.feedback {
+    display: none;
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 10px;
+    line-height: 1.7;
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+}
+
+.feedback h3 {
+    margin-top: 0;
+}
+
+.result {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.score {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0d9488;
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🌍 ĐỀ LUYỆN TẬP ĐỊA LÍ</h1>
+    </div>
+
+    <div class="progress-box">
+        <div>
+            <span id="progressText">Câu 1 / 30</span>
+            <span style="float:right" id="scoreText">Điểm: 0</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div class="card" id="quiz"></div>
+
+</div>
+
+<script>
+
+// =====================================================
+// DỮ LIỆU CÂU HỎI
+// =====================================================
+
+const questions = [
+
+{
+section: "PHẦN I - CÂU HỎI VỊ TRÍ ĐỊA LÍ",
+type: "mcq",
+q: "Điểm cực Nam phần đất liền nước ta thuộc tỉnh/thành nào dưới đây?",
+options: ["A. Bạc Liêu", "B. An Giang", "C. Khánh Hòa", "D. Cà Mau"],
+answer: 3,
+explain: "Điểm cực Nam nằm ở tỉnh Cà Mau."
+},
+
+{
+section: "PHẦN I - CÂU HỎI VỊ TRÍ ĐỊA LÍ",
+type: "mcq",
+q: "Vị trí địa lí đã quy định đặc điểm cơ bản nào của thiên nhiên nước ta?",
+options: [
+"A. Chịu ảnh hưởng sâu sắc của biển",
+"B. Thảm thực vật bốn mùa xanh tốt",
+"C. Khí hậu thất thường, phân mùa",
+"D. Khí hậu nhiệt đới ẩm gió mùa"
+],
+answer: 3,
+explain: "Vị trí nước ta nằm ở vùng nội chí tuyến, tiếp giáp Biển Đông và nằm trong khu vực gió mùa châu Á nên quy định đặc điểm cơ bản của nước ta là khí hậu nhiệt đới ẩm, gió mùa."
+},
+
+{
+section: "PHẦN I - CÂU HỎI VỊ TRÍ ĐỊA LÍ",
+type: "mcq",
+q: "Đường bờ biển của nước ta dài 3 260 km, chạy từ",
+options: [
+"A. Quảng Ninh đến An Giang",
+"B. Quảng Ninh đến Cà Mau",
+"C. Hải Phòng đến An Giang",
+"D. Hoàng Sa đến Trường Sa"
+],
+answer: 0,
+explain: "Đường bờ biển nước ta kéo dài từ Quảng Ninh đến An Giang (trước kia là Kiên Giang)."
+},
+
+{
+section: "PHẦN I - CÂU HỎI VỊ TRÍ ĐỊA LÍ",
+type: "mcq",
+q: "Đặc điểm nào sau đây đúng với vị trí địa lí nước ta?",
+options: [
+"A. Phía đông Thái Bình Dương",
+"B. Phía nam đường xích đạo",
+"C. Phía nam đường chí tuyến Bắc",
+"D. Rìa tây bán đảo Đông Dương"
+],
+answer: 2,
+explain: "Với vị trí kéo dài từ 8°34'B đến 23°23'B. Đường chí tuyến Bắc nằm ở 23°27'B. Vì vậy nước ta nằm ở phía nam đường chí tuyến Bắc."
+},
+
+{
+section: "PHẦN I - CÂU HỎI VỊ TRÍ ĐỊA LÍ",
+type: "mcq",
+q: "Nguồn lực nào sau đây tạo điều kiện để nước ta mở cửa, hội nhập với các nước trên thế giới?",
+options: [
+"A. Vị trí địa lí thuận lợi",
+"B. Tài nguyên phong phú",
+"C. Dân số đông",
+"D. Chính sách đổi mới"
+],
+answer: 0,
+explain: "Với vị trí nằm gần trung tâm khu vực Đông Nam Á và trên các tuyến đường hàng hải, hàng không quốc tế nên vị trí địa lí đã tạo điều kiện cho nước ta mở cửa, hội nhập.\n\nChú ý từ: tạo điều kiện."
+},
+
+{
+section: "PHẦN I - CÂU HỎI VỊ TRÍ ĐỊA LÍ",
+type: "mcq",
+q: "Vị trí địa lí và hình thể đã tạo nên",
+options: [
+"A. Sông ngòi nhiều nước quanh năm",
+"B. Tài nguyên khoáng sản phong phú",
+"C. Khí hậu nhiệt đới có 4 mùa rõ rệt",
+"D. Sự phân hóa đa dạng của tự nhiên"
+],
+answer: 3,
+explain: "Vị trí địa lí, hình thể kéo dài và hẹp ngang đã tạo nên sự phân hóa thiên nhiên đa dạng theo chiều Bắc - Nam, Đông - Tây."
+},
+
+{
+section: "PHẦN I - CÂU HỎI VỊ TRÍ ĐỊA LÍ",
+type: "mcq",
+q: "Loại tài nguyên nào sau đây ở nước ta có nhiều triển vọng khai thác nhưng chưa được chú ý đúng mức?",
+options: [
+"A. Tài nguyên rừng",
+"B. Tài nguyên nước",
+"C. Tài nguyên đất",
+"D. Tài nguyên biển"
+],
+answer: 3,
+explain: "Tài nguyên biển của nước ta rất nhiều tiềm năng về hải sản, năng lượng, du lịch,... nhưng chưa được chú ý đúng mức do:\n\n- Nguồn lợi hải sản ven bờ đã suy giảm nghiêm trọng và chưa khai thác nhiều vùng xa bờ.\n- Nguồn tài nguyên năng lượng có nhiều tiềm năng nhưng công nghệ chưa đủ hiện đại.\n- Biển còn gặp nhiều khó khăn do ô nhiễm, thiên tai."
+},
+
+{
+section: "PHẦN I - CÂU HỎI VỊ TRÍ ĐỊA LÍ",
+type: "mcq",
+q: "Với vị trí nằm gần trung tâm của khu vực Đông Nam Á, Việt Nam được coi là nơi",
+options: [
+"A. Nhiều thành phần dân tộc và lao động dồi dào",
+"B. Thu hút được rất nhiều vốn đầu tư nước ngoài",
+"C. Có điều kiện phát triển kinh tế tốt nhất thế giới",
+"D. Giao thoa của nhiều nền văn hóa trên thế giới"
+],
+answer: 3,
+explain: "Trong lịch sử, các nước phương Tây xâm lược thuộc địa, các quá trình du nhập văn hóa đã tạo ảnh hưởng tích cực đến các nước Đông Nam Á là sự hình thành các nét văn hóa phong phú, đa dạng.\n\nVị trí địa lí Việt Nam nằm gần trung tâm khu vực Đông Nam Á nên dễ dàng tiếp thu các nền văn hóa trên thế giới và là nơi giao thoa của các nền văn hóa Á - Âu, Ấn Độ - Trung Quốc,…"
+},
+
+{
+section: "PHẦN I - CÂU HỎI VỊ TRÍ ĐỊA LÍ",
+type: "mcq",
+q: "So với các quốc gia có cùng vĩ độ ở Tây Á và châu Phi, Việt Nam có lợi thế hơn về",
+options: [
+"A. Nguồn lao động",
+"B. Đặc điểm khí hậu",
+"C. Tài nguyên khoáng sản",
+"D. Diện tích lãnh thổ"
+],
+answer: 1,
+explain: "Việt Nam và các nước Tây Á, châu Phi cùng nằm cùng vĩ độ địa lí nhưng do nước ta tiếp giáp vùng Biển Đông rộng lớn, có đường bờ biển dài, chịu ảnh hưởng của hoàn lưu gió mùa nên khí hậu mang đặc điểm hải dương, điều hòa hơn, không bị khô hạn như các nước cùng vĩ độ.\n\nVì thế: nước ta có lợi thế hơn về đặc điểm khí hậu."
+},
+
+{
+section: "PHẦN I - CÂU HỎI VỊ TRÍ ĐỊA LÍ",
+type: "mcq",
+q: "Thế mạnh của vị trí địa lí nước ta trong khu vực Đông Nam Á sẽ được phát huy cao độ nếu kết hợp các loại hình giao thông vận tải nào sau đây?",
+options: [
+"A. Đường biển và đường bộ",
+"B. Đường bộ và đường hàng không",
+"C. Đường sắt, đường thủy, đường ống",
+"D. Đường biển và đường hàng không"
+],
+answer: 3,
+explain: "Với vị trí nằm trên các tuyến đường hàng hải và hàng không quốc tế nên sự kết hợp giữa hai loại hình vận tải là đường biển và đường hàng không sẽ thúc đẩy mạnh thương mại, hội nhập quốc tế, tạo động lực phát triển kinh tế."
+},
+
+// =====================================================
+// PHẦN II
+// =====================================================
+
+{
+section: "PHẦN II - THIÊN NHIÊN NHIỆT ĐỚI ẨM GIÓ MÙA",
+type: "mcq",
+q: "Sông ngòi nước ta có đặc điểm nào sau đây?",
+options: [
+"A. Ở miền Bắc sông nhiều hơn ở miền Nam",
+"B. Lượng nước phân bố đều giữa các sông",
+"C. Tổng lượng nước lớn, giàu phù sa",
+"D. Chủ yếu là sông nhỏ, ngắn, ít nước"
+],
+answer: 2,
+explain: "Do khí hậu nhiệt đới ẩm gió mùa, lượng nước từ bên ngoài lãnh thổ và địa hình đồi núi thấp chiếm ưu thế nên sông ngòi nước ta có lượng nước lớn, giàu phù sa."
+},
+
+{
+section: "PHẦN II - THIÊN NHIÊN NHIỆT ĐỚI ẨM GIÓ MÙA",
+type: "mcq",
+q: "Gió nào sau đây gây mưa phùn ở vùng ven biển và các đồng bằng Bắc Bộ, Bắc Trung Bộ?",
+options: [
+"A. Gió mùa Tây Nam",
+"B. Tín phong bán cầu Bắc",
+"C. Tín phong bán cầu Nam",
+"D. Gió mùa Đông Bắc"
+],
+answer: 3,
+explain: "Vào cuối mùa đông, gió mùa Đông Bắc di chuyển lệch đông qua biển mang theo ẩm gây mưa phùn cho đồng bằng Bắc Bộ và Bắc Trung Bộ."
+},
+
+{
+section: "PHẦN II - THIÊN NHIÊN NHIỆT ĐỚI ẨM GIÓ MÙA",
+type: "mcq",
+q: "Hằng năm, các đồng bằng châu thổ được bồi đắp lượng phù sa lớn chủ yếu là do",
+options: [
+"A. Quá trình xâm thực, bào mòn diễn ra chậm, con người phá hủy địa hình",
+"B. Các hoạt động nông nghiệp, mưa lớn xảy ra quanh năm ở đồi núi",
+"C. Quá trình xâm thực, bào mòn mạnh mẽ bề mặt địa hình diễn ra ở vùng núi",
+"D. Địa hình núi cao chiếm ưu thế, lớp phủ thực vật ngày càng yếu"
+],
+answer: 2,
+explain: "Dòng chảy sông ngòi vận chuyển các vật liệu bào mòn ở miền đồi núi về bồi đắp các vùng đồng bằng rộng lớn ở hạ lưu các con sông, hình thành nên các đồng bằng hạ lưu sông rộng lớn.\n\nLượng phù sa hằng năm bồi đắp ở các vùng đồng bằng lớn (200 triệu tấn/năm) chủ yếu là do quá trình xâm thực, bào mòn mạnh mẽ bề mặt địa hình diễn ra ở miền đồi núi trong điều kiện nền nhiệt ẩm cao, bề mặt đệm yếu và mưa lớn tập trung theo mùa."
+},
+
+{
+section: "PHẦN II - THIÊN NHIÊN NHIỆT ĐỚI ẨM GIÓ MÙA",
+type: "mcq",
+q: "Hệ sinh thái rừng nguyên sinh phổ biến ở nước ta là",
+options: [
+"A. Rừng rậm nhiệt đới ẩm lá rộng thường xanh",
+"B. Rừng nhiệt đới ẩm gió mùa phát triển trên đất feralit",
+"C. Rừng ngập mặn ven biển",
+"D. Rừng thưa, không rụng lá"
+],
+answer: 0,
+explain: "Rừng rậm nhiệt đới ẩm lá rộng thường xanh là rừng nguyên sinh ở nước ta, hiện nay còn rất ít và chủ yếu được bảo tồn trong các vườn quốc gia, các khu dự trữ sinh quyển."
+},
+
+{
+section: "PHẦN II - THIÊN NHIÊN NHIỆT ĐỚI ẨM GIÓ MÙA",
+type: "mcq",
+q: "Mùa hạ nóng, mùa đông ấm, mưa nhiều về thu đông là kiểu khí hậu của địa điểm nào sau đây?",
+options: [
+"A. Hà Nội",
+"B. Huế",
+"C. Cà Mau",
+"D. Quảng Ninh"
+],
+answer: 1,
+explain: "Huế thuộc vùng ven biển miền Trung.\n\nVen biển miền Trung là nơi gió mùa Đông Bắc bị giảm sút nên mùa đông ấm hơn.\n\nDo gió phơn nên mùa mưa đến muộn hơn, ảnh hưởng của gió Đông Bắc từ biển thổi vào và hoạt động lùi dần của dải hội tụ nhiệt đới từ Bắc xuống Nam gây ra mưa thu đông cho ven biển miền Trung vào thu - đông (tháng 9 đến tháng 12)."
+},
+
+{
+section: "PHẦN II - THIÊN NHIÊN NHIỆT ĐỚI ẨM GIÓ MÙA",
+type: "mcq",
+q: "Nguyên nhân nào sau đây dẫn đến sự hình thành gió mùa ở Việt Nam?",
+options: [
+"A. Sự chênh lệch nhiệt ẩm giữa đất và biển",
+"B. Sự chênh lệch độ ẩm giữa ngày và đêm",
+"C. Sự hạ và tăng khí áp một cách đột ngột",
+"D. Sự chênh lệch khí áp giữa đất và biển"
+],
+answer: 3,
+explain: "Sự hình thành gió mùa ở nước ta xảy ra do sự chênh lệch khí áp giữa lục địa và đại dương (đất và biển), một bên là khí áp thấp, một bên là khí áp cao và thay đổi theo mùa nên sinh ra gió mùa."
+},
+
+{
+section: "PHẦN II - THIÊN NHIÊN NHIỆT ĐỚI ẨM GIÓ MÙA",
+type: "mcq",
+q: "Gió mùa Tây Nam gây mưa lớn trên phạm vi cả nước do",
+options: [
+"A. Đi qua lục địa, mang theo nhiệt ẩm cao",
+"B. Xuất phát từ Biển Đông, kết hợp với địa hình đón gió của dãy Trường Sơn Bắc",
+"C. Gió vượt xích đạo mang độ ẩm lớn, kết hợp với dải hội tụ và bão",
+"D. Thổi từ áp cao Bắc Ấn Độ Dương, kết hợp địa hình dãy Trường Sơn"
+],
+answer: 2,
+explain: "Gió mùa Tây Nam xuất phát từ áp cao cận chí tuyến bán cầu Nam, đi qua vùng biển xích đạo nóng ẩm với quãng đường dài nên gió có tầng ẩm rất dày.\n\nGió kết hợp với dải hội tụ và bão gây mưa lớn trên cả nước."
+},
+
+
+{
+section: "PHẦN II - THIÊN NHIÊN NHIỆT ĐỚI ẨM GIÓ MÙA",
+type: "tf",
+q: "Cho bảng số liệu: Lưu lượng nước trung bình tháng của sông Hồng tại trạm Sơn Tây (Đơn vị: m³/s).",
+material: `         <div class="table-wrap">             <table class="data-table">                 <thead>                     <tr>                         <th>Tháng</th>                         <th>1</th>                         <th>2</th>                         <th>3</th>                         <th>4</th>                         <th>5</th>                         <th>6</th>                         <th>7</th>                         <th>8</th>                         <th>9</th>                         <th>10</th>                         <th>11</th>                         <th>12</th>                     </tr>                 </thead>                 <tbody>                     <tr>                         <th>Lưu lượng (m³/s)</th>                         <td>1270</td>                         <td>1070</td>                         <td>910</td>                         <td>1060</td>                         <td>1880</td>                         <td>4660</td>                         <td>7630</td>                         <td>9040</td>                         <td>6580</td>                         <td>4070</td>                         <td>2760</td>                         <td>1690</td>                     </tr>                 </tbody>             </table>         </div>     `,
+items: [
+{
+text: "a) Chế độ nước của sông Hồng có hai mùa rõ rệt.",
+answer: true,
+explain: "Đúng vì chế độ nước của sông Hồng chia thành hai mùa rõ rệt: mùa lũ (từ tháng 6 đến tháng 10), mùa cạn (từ tháng 11 đến tháng 5)."
+},
+{
+text: "b) Mùa cạn của sông Hồng từ tháng 5 đến tháng 10.",
+answer: false,
+explain: "Sai vì mùa cạn từ tháng 11 đến tháng 5."
+},
+{
+text: "c) Mùa lũ của sông Hồng chiếm khoảng 80% lượng nước cả năm.",
+answer: false,
+explain: "Sai vì tổng lượng nước mùa lũ: 31980 m³/s. Tổng lượng nước cả năm: 42620 m³/s.\n\nTỉ lệ lượng nước mùa lũ trên tổng lượng nước cả năm là:\n31980 / 42620 × 100 ≈ 75%, không phải 80%."
+},
+{
+text: "d) Sự tác động của địa hình là nguyên nhân chính ảnh hưởng đến chế độ nước sông Hồng.",
+answer: false,
+explain: "Sai vì chế độ nước sông Hồng chủ yếu phụ thuộc vào chế độ mưa, hơn nữa chế độ nước sông còn phụ thuộc vào nhiều nhân tố tác động đồng thời như địa chất, địa hình, diện tích lưu vực, lớp phủ thực vật, hồ, đầm…"
+}
+]
+},
+
+{
+section: "PHẦN II - THIÊN NHIÊN NHIỆT ĐỚI ẨM GIÓ MÙA",
+type: "mcq",
+q: "Do tác động của dãy Hoàng Liên Sơn nên khu vực Tây Bắc có",
+options: [
+"A. Chịu ảnh hưởng mạnh gió Tây khô nóng",
+"B. Mùa khô kéo dài, thiếu nước nhiều nơi",
+"C. Mùa đông ngắn, đỡ lạnh hơn Đông Bắc",
+"D. Mùa đông kéo dài và mùa hạ khô nóng"
+],
+answer: 2,
+explain: "Dãy Hoàng Liên Sơn làm giảm sút ảnh hưởng của gió mùa Đông Bắc dẫn đến vùng này có mùa đông ấm hơn vùng Đông Bắc, mùa đông đến muộn và kết thúc sớm."
+},
+
+{
+section: "PHẦN II - THIÊN NHIÊN NHIỆT ĐỚI ẨM GIÓ MÙA",
+type: "mcq",
+q: "Phát biểu nào sau đây không đúng với kết quả tác động của khối khí nhiệt đới ẩm từ Bắc Ấn Độ Dương đến nước ta?",
+options: [
+"A. Hiện tượng thời tiết khô nóng ở phía nam của Tây Bắc",
+"B. Gây hiện tượng phơn cho đồng bằng ven biển Trung Bộ",
+"C. Làm cho mưa ở Duyên hải Nam Trung Bộ đến sớm hơn",
+"D. Gây mưa lớn cho đồng bằng Nam Bộ và Tây Nguyên"
+],
+answer: 2,
+explain: "Khối khí nhiệt đới ẩm Bắc Ấn Độ Dương thổi đến nước ta theo hướng Tây Nam, gây mưa lớn cho khu vực đồng bằng Nam Bộ và Tây Nguyên, gặp địa hình dãy Trường Sơn và các dãy núi chạy dọc theo biên giới Việt - Lào gây phơn, khô nóng cho ven biển miền Trung và Nam Tây Bắc, làm cho mùa mưa ở đồng bằng ven biển Trung Bộ đến muộn, không phải đến sớm."
+},
+
+// =====================================================
+// PHẦN III
+// =====================================================
+
+{
+section: "PHẦN III - SỰ PHÂN HÓA ĐA DẠNG CỦA THIÊN NHIÊN",
+type: "mcq",
+q: "Khí hậu ở đai cận nhiệt đới gió mùa trên núi có đặc điểm nào sau đây?",
+options: [
+"A. Nóng, nhiệt độ trung bình các tháng đều trên 25°C",
+"B. Quanh năm nhiệt độ dưới 15°C, mùa đông tuyết rơi",
+"C. Mùa hạ nóng, nhiệt độ trung bình tháng trên 25°C",
+"D. Mùa hè mát, nhiệt độ trung bình tháng dưới 25°C"
+],
+answer: 3,
+explain: "Đai cận nhiệt đới gió mùa có khí hậu mát mẻ, nhiệt độ trung bình luôn dưới 25°C."
+},
+
+{
+section: "PHẦN III - SỰ PHÂN HÓA ĐA DẠNG CỦA THIÊN NHIÊN",
+type: "mcq",
+q: "Đới rừng cận xích đạo gió mùa là cảnh quan tiêu biểu cho",
+options: [
+"A. Phần lãnh thổ phía Nam",
+"B. Phần lãnh thổ phía Bắc",
+"C. Đồng bằng và ven biển",
+"D. Vùng đồi núi trung du"
+],
+answer: 0,
+explain: "Phần lãnh thổ phía Nam có kiểu khí hậu cận xích đạo gió mùa, dẫn đến rừng cận xích đạo gió mùa là cảnh quan tiêu biểu của miền."
+},
+
+{
+section: "PHẦN III - SỰ PHÂN HÓA ĐA DẠNG CỦA THIÊN NHIÊN",
+type: "mcq",
+q: "Thiên nhiên vùng núi Đông Bắc khác với Tây Bắc ở đặc điểm nào sau đây?",
+options: [
+"A. Thiên nhiên mang sắc thái cận nhiệt đới gió mùa",
+"B. Thiên nhiên mang sắc thái nhiệt đới gió mùa ẩm",
+"C. Thiên nhiên mang sắc thái nhiệt đới núi cao",
+"D. Thiên nhiên mang sắc thái cận nhiệt địa trung hải"
+],
+answer: 0,
+explain: "Vùng núi Đông Bắc chịu ảnh hưởng mạnh mẽ nhất của gió mùa Đông Bắc do địa hình các cánh cung mở rộng đón gió, nên thiên nhiên mang sắc thái cận nhiệt đới gió mùa rõ rệt nhất cả nước."
+},
+
+{
+section: "PHẦN III - SỰ PHÂN HÓA ĐA DẠNG CỦA THIÊN NHIÊN",
+type: "mcq",
+q: "Đất feralit nâu đỏ là đất đồi núi tốt nhất ở đai nhiệt đới gió mùa do phát triển trên",
+options: [
+"A. Đá mẹ badan và đá axit",
+"B. Đá mẹ badan và đá vôi",
+"C. Đá phiến và đá axit",
+"D. Đá vôi và đá phiến"
+],
+answer: 1,
+explain: "Ở đai nhiệt đới gió mùa, đất feralit nâu đỏ phát triển trên đá mẹ badan và đá vôi là những loại đất tốt nhất vì giàu chất dinh dưỡng và có độ phì cao."
+},
+
+{
+section: "PHẦN III - SỰ PHÂN HÓA ĐA DẠNG CỦA THIÊN NHIÊN",
+type: "mcq",
+q: "Thiên nhiên nước ta phân hóa theo chiều Bắc - Nam chủ yếu do",
+options: [
+"A. Địa hình chủ yếu là đồi núi thấp, gió Tây Nam, dải hội tụ nhiệt đới và bão",
+"B. Gió Tín phong bán cầu Bắc, các dãy núi hướng Tây Bắc - Đông Nam, ảnh hưởng của Biển Đông",
+"C. Gió mùa Đông Bắc, lãnh thổ kéo dài trên nhiều vĩ độ và các bức chắn địa hình",
+"D. Hai lần mặt trời lên thiên đỉnh, tác động của gió mùa và hướng các dãy núi"
+],
+answer: 2,
+explain: "Lãnh thổ kéo dài từ Bắc xuống Nam làm góc nhập xạ thay đổi (nhiệt độ tăng dần vào Nam), kết hợp với tác động của gió mùa Đông Bắc giảm dần khi di chuyển xuống phía Nam và bị chặn lại bởi các bức chắn địa hình (tiêu biểu là dãy Bạch Mã)."
+},
+
+{
+section: "PHẦN III - SỰ PHÂN HÓA ĐA DẠNG CỦA THIÊN NHIÊN",
+type: "mcq",
+q: "Miền Tây Bắc và Bắc Trung Bộ có đặc điểm khí hậu nào sau đây?",
+options: [
+"A. Có khí hậu cận xích đạo gió mùa, nhiệt độ cao",
+"B. Trong năm có một mùa mưa, một mùa khô rõ rệt",
+"C. Mùa đông ở Tây Bắc ấm và ngắn hơn Đông Bắc",
+"D. Nhiệt độ cao quanh năm, biên độ nhiệt độ nhỏ"
+],
+answer: 2,
+explain: "Nhờ bức chắn địa hình của dãy Hoàng Liên Sơn ngăn cản gió mùa Đông Bắc, miền Tây Bắc và Bắc Trung Bộ có mùa đông đến muộn, kết thúc sớm và ấm hơn so với miền Bắc và Đông Bắc Bắc Bộ."
+},
+
+{
+section: "PHẦN III - SỰ PHÂN HÓA ĐA DẠNG CỦA THIÊN NHIÊN",
+type: "tf",
+q: "Thiên nhiên ở phần lãnh thổ phía Bắc đặc trưng cho vùng khí hậu nhiệt đới ẩm gió mùa có mùa đông lạnh. Phần lãnh thổ phía Nam có thiên nhiên mang sắc thái của vùng khí hậu cận xích đạo gió mùa.",
+items: [
+{
+text: "a) Khí hậu có mùa đông lạnh thể hiện rõ ở vùng Đồng bằng sông Hồng và khu vực Đông Bắc.",
+answer: true,
+explain: "Đúng. Đồng bằng sông Hồng và vùng núi Đông Bắc là nơi đón trực tiếp các đợt gió mùa Đông Bắc nên có mùa đông lạnh rõ rệt nhất."
+},
+{
+text: "b) Nền nhiệt độ ở phía Nam cao quanh năm, biên độ nhiệt độ trung bình trong năm lớn.",
+answer: false,
+explain: "Sai. Nền nhiệt độ ở phía Nam cao quanh năm nhưng biên độ nhiệt độ trung bình năm rất nhỏ."
+},
+{
+text: "c) Cảnh quan ở phía Nam xuất hiện cây chịu hạn, rụng lá vào mùa khô và các loài thú lớn.",
+answer: true,
+explain: "Đúng. Do mùa khô kéo dài ở phía Nam nên cảnh quan xuất hiện nhiều cây chịu hạn, rụng lá vào mùa khô (rừng thưa nhiệt đới khô) và các loài thú lớn như voi, hổ, bò rừng..."
+},
+{
+text: "d) Ở phía Bắc thành phần loài nhiệt đới chiếm ưu thế, xuất hiện các loài cây cận nhiệt.",
+answer: true,
+explain: "Đúng. Phía Bắc vẫn nằm trong vùng nội chí tuyến nên thành phần loài nhiệt đới chiếm ưu thế, nhưng do có mùa đông lạnh nên xuất hiện thêm các loài cây cận nhiệt (dẻ, re...) và ôn đới (sa mu, pơ mu...)."
+}
+]
+},
+
+{
+section: "PHẦN III - SỰ PHÂN HÓA ĐA DẠNG CỦA THIÊN NHIÊN",
+type: "mcq",
+q: "Điểm giống nhau về tự nhiên của vùng ven biển phía Trường Sơn Nam và vùng cao nguyên Trung Bộ là",
+options: [
+"A. Xuất hiện gió phơn sâu sắc",
+"B. Có mưa vào thu - đông",
+"C. Có mưa vào hè - thu",
+"D. Có một mùa khô sâu sắc"
+],
+answer: 3,
+explain: "Cả vùng ven biển Nam Trung Bộ (phía Đông Trường Sơn Nam) và Tây Nguyên (cao nguyên Trung Bộ) đều thuộc phần lãnh thổ phía Nam nên đều chịu ảnh hưởng của khí hậu cận xích đạo với sự phân hóa hai mùa mưa - khô rõ rệt, đặc biệt là có một mùa khô kéo dài và sâu sắc."
+},
+
+{
+section: "PHẦN III - SỰ PHÂN HÓA ĐA DẠNG CỦA THIÊN NHIÊN",
+type: "tf",
+q: "Về chế độ nhiệt, nhiệt độ trung bình năm của miền Bắc trên 20°C, biên độ nhiệt trung bình năm của miền Bắc lớn hơn 10°C, miền Nam không quá 4-5°C. Về sự phân mùa, miền Bắc có mùa đông lạnh và ít mưa, mùa hạ nóng ẩm mưa nhiều; miền Nam có mùa mưa và mùa khô rõ rệt. Sự khác nhau về khí hậu giữa hai miền tạo nên sự phân hóa thiên nhiên theo Bắc - Nam ở nước ta.",
+items: [
+{
+text: "a) Bức chắn địa hình của dãy Bạch Mã kết hợp với hoạt động của gió mùa Đông Bắc là nguyên nhân chủ yếu tạo nên sự phân hóa khí hậu theo chiều Bắc - Nam ở nước ta.",
+answer: false,
+explain: "Sai. Nguyên nhân chủ yếu dẫn đến sự phân hóa khí hậu theo chiều Bắc - Nam ở nước ta là do sự thay đổi góc nhập xạ, kết hợp giữa gió mùa, hình dạng lãnh thổ kéo dài theo chiều Bắc - Nam và các dãy núi đâm ngang ra biển (tiêu biểu là dãy Bạch Mã) nên nhận định trên chưa đủ."
+},
+{
+text: "b) Sự phân hóa thiên nhiên theo chiều Bắc - Nam tạo điều kiện thuận lợi cho các vùng, miền nước ta có đặc sản riêng.",
+answer: true,
+explain: "Đúng. Khí hậu và thiên nhiên phân hóa đa dạng giúp mỗi vùng miền phát triển được các loại cây trồng, vật nuôi đặc trưng, tạo ra nguồn đặc sản phong phú."
+},
+{
+text: "c) Vào cuối mùa đông, gió mùa Đông Bắc là nguyên nhân chủ yếu làm cho miền Bắc có hình thái thời tiết nồm ẩm và mưa phùn ở vùng đồng bằng ven biển, gây ra khó khăn cho sinh hoạt và sản xuất.",
+answer: false,
+explain: "Sai. Gió mùa Đông Bắc gây ra hiện tượng mưa phùn còn hiện tượng nồm ẩm là do gió Tín phong Bắc bán cầu."
+},
+{
+text: "d) Miền Bắc có kiểu khí hậu nhiệt đới gió mùa, nền nhiệt độ trung bình năm trên 20°C, miền Nam mang sắc thái cận nhiệt đới gió mùa có mùa mưa khô rõ rệt.",
+answer: false,
+explain: "Sai. Miền Nam mang sắc thái khí hậu cận xích đạo gió mùa (không phải cận nhiệt đới gió mùa)."
+}
+]
+},
+
+{
+section: "PHẦN III - SỰ PHÂN HÓA ĐA DẠNG CỦA THIÊN NHIÊN",
+type: "short",
+q: "Ở chân núi sườn đón gió của một đỉnh núi có nhiệt độ là 25°C, phía bên kia, sườn khuất gió nhiệt độ tại độ cao 670m có nhiệt độ là 32,3°C. Tính độ cao của núi (làm tròn kết quả đến hàng đơn vị).",
+answer: "3500",
+explain: "Đáp án: 3500.\n\nB1: Nhiệt độ ở chân núi (0m) ở sườn khuất gió là:\n32,3 + (670 × 1) / 100 = 39°C.\n\nB2: Chênh lệch nhiệt độ giữa hai sườn tại chân núi là:\n39 - 25 = 14°C.\n\nB3: Theo quy luật: mỗi mét chênh lệch giữa hai sườn tương ứng với chênh nhau 0,004°C.\n\nĐộ cao của núi là:\n14 / 0,004 = 3500 (m)."
+}
+
+];
+
+// =====================================================
+// XỬ LÝ BÀI KIỂM TRA
+// =====================================================
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const quiz = document.getElementById("quiz");
+
+function renderQuestion() {
+
+    answered = false;
+
+    const q = questions[current];
+
+    document.getElementById("progressText").textContent =
+        `Câu ${current + 1} / ${questions.length}`;
+
+    document.getElementById("scoreText").textContent =
+        `Điểm: ${score}`;
+
+    document.getElementById("progressBar").style.width =
+        `${(current / questions.length) * 100}%`;
+
+    let html = `
+        <div class="section">${q.section}</div>
+
+        <div class="question-number">
+            Câu ${current + 1}
+        </div>
+
+        <div class="question">${q.q}</div>
+    `;
+
+    if (q.material) {
+        html += `<div class="material">${q.material}</div>`;
+    }
+
+    if (q.type === "mcq") {
+
+        html += `<div id="options">`;
+
+        q.options.forEach((option, index) => {
+            html += `
+                <label class="option" id="option${index}">
+                    <input type="radio" name="answer" value="${index}">
+                    ${option}
+                </label>
+            `;
+        });
+
+        html += `</div>`;
+    }
+
+    if (q.type === "tf") {
+
+        q.items.forEach((item, index) => {
+
+            html += `
+                <div class="tf-row" id="tf${index}">
+
+                    <div class="tf-text">${item.text}</div>
+
+                    <div class="tf-options">
+
+                        <label>
+                            <input type="radio"
+                            name="tf${index}" value="true">
+                            Đúng
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                            name="tf${index}" value="false">
+                            Sai
+                        </label>
+
+                    </div>
+
+                </div>
+            `;
+        });
+    }
+
+    if (q.type === "short") {
+
+        html += `
+            <input
+                type="text"
+                class="short-answer"
+                id="shortAnswer"
+                placeholder="Nhập đáp án của bạn..."
+            >
+        `;
+    }
+
+    html += `
+        <button class="submit-btn" id="submitBtn" onclick="submitAnswer()">
+            Gửi đáp án
+        </button>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+            ${current === questions.length - 1 ? "Xem kết quả" : "Câu tiếp theo →"}
+        </button>
+    `;
+
+    quiz.innerHTML = html;
+}
+
+// =====================================================
+// CHẤM ĐIỂM
+// =====================================================
+
+function submitAnswer() {
+
+    if (answered) return;
+
+    const q = questions[current];
+
+    let feedback = "";
+    let correctCount = 0;
+    let total = 0;
+
+    if (q.type === "mcq") {
+
+        const selected = document.querySelector(
+            'input[name="answer"]:checked'
+        );
+
+        if (!selected) {
+            alert("Bạn hãy chọn một đáp án!");
+            return;
+        }
+
+        const selectedIndex = Number(selected.value);
+
+        q.options.forEach((option, index) => {
+
+            const element = document.getElementById(`option${index}`);
+
+            if (index === q.answer) {
+                element.classList.add("correct");
+                element.innerHTML = "✓ " + option;
+            }
+
+            else if (index === selectedIndex) {
+                element.classList.add("wrong");
+                element.innerHTML = "✕ " + option;
+            }
+
+        });
+
+        if (selectedIndex === q.answer) {
+            score++;
+            correctCount = 1;
+            feedback += `<div class="result" style="color:#16a34a">✓ Chính xác!</div>`;
+        } else {
+            feedback += `<div class="result" style="color:#dc2626">✕ Chưa chính xác!</div>`;
+        }
+
+        feedback += `
+            <b>Đáp án đúng:</b> ${q.options[q.answer]}<br><br>
+            <b>Giải thích:</b><br>
+            ${formatText(q.explain)}
+        `;
+    }
+
+    // =========================================
+    // DẠNG ĐÚNG / SAI
+    // =========================================
+
+    if (q.type === "tf") {
+
+        let allAnswered = true;
+
+        q.items.forEach((item, index) => {
+
+            const selected = document.querySelector(
+                `input[name="tf${index}"]:checked`
+            );
+
+            if (!selected) {
+                allAnswered = false;
+            }
+
+        });
+
+        if (!allAnswered) {
+            alert("Bạn hãy chọn Đúng hoặc Sai cho tất cả các ý!");
+            return;
+        }
+
+        q.items.forEach((item, index) => {
+
+            const selected = document.querySelector(
+                `input[name="tf${index}"]:checked`
+            );
+
+            const userAnswer = selected.value === "true";
+
+            const row = document.getElementById(`tf${index}`);
+
+            const isCorrect = userAnswer === item.answer;
+
+            if (isCorrect) {
+                correctCount++;
+                row.classList.add("correct");
+            } else {
+                row.classList.add("wrong");
+            }
+
+            feedback += `
+                <p>
+                    <b>${item.text}</b><br>
+
+                    Đáp án đúng:
+                    <b style="color:${item.answer ? '#16a34a' : '#dc2626'}">
+                        ${item.answer ? "Đúng" : "Sai"}
+                    </b>
+                    <br>
+
+                    ${isCorrect ? "✓ Bạn đã chọn đúng." : "✕ Bạn đã chọn sai."}
+
+                    <br>
+                    <b>Giải thích:</b>
+                    ${formatText(item.explain)}
+                </p>
+                <hr>
+            `;
+
+        });
+
+        total = q.items.length;
+        score += correctCount / total;
+
+        feedback =
+            `<div class="result">Bạn đúng ${correctCount}/${total} ý.</div>` +
+            feedback;
+    }
+
+    // =========================================
+    // DẠNG TRẢ LỜI NGẮN
+    // =========================================
+
+    if (q.type === "short") {
+
+        const input = document.getElementById("shortAnswer");
+
+        const userAnswer = input.value.trim().replace(/\s/g, "");
+
+        if (!userAnswer) {
+            alert("Bạn chưa nhập đáp án!");
+            return;
+        }
+
+        const isCorrect = userAnswer === q.answer;
+
+        if (isCorrect) {
+            score++;
+            feedback += `
+                <div class="result" style="color:#16a34a">
+                    ✓ Chính xác!
+                </div>
+            `;
+        } else {
+            feedback += `
+                <div class="result" style="color:#dc2626">
+                    ✕ Chưa chính xác!
+                </div>
+            `;
+        }
+
+        feedback += `
+            <b>Đáp án đúng:</b> ${q.answer}<br><br>
+            <b>Giải thích:</b><br>
+            ${formatText(q.explain)}
+        `;
+
+        input.disabled = true;
+    }
+
+    answered = true;
+
+    document.getElementById("submitBtn").style.display = "none";
+
+    document.getElementById("feedback").innerHTML = feedback;
+
+    document.getElementById("feedback").style.display = "block";
+
+    document.getElementById("nextBtn").style.display = "inline-block";
+
+    document.getElementById("scoreText").textContent =
+        `Điểm: ${score}`;
+}
+
+// =====================================================
+// ĐỊNH DẠNG NỘI DUNG GIẢI THÍCH
+// =====================================================
+
+function formatText(text) {
+
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\n/g, "<br>");
+}
+
+// =====================================================
+// CÂU TIẾP THEO
+// =====================================================
+
+function nextQuestion() {
+
+    current++;
+
+    if (current >= questions.length) {
+        showResult();
+        return;
+    }
+
+    renderQuestion();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// =====================================================
+// KẾT QUẢ CUỐI CÙNG
+// =====================================================
+
+function showResult() {
+
+    document.getElementById("progressBar").style.width = "100%";
+
+    const maxScore = 30;
+
+    const percent = (score / maxScore) * 100;
+
+    quiz.innerHTML = `
+        <h2 style="text-align:center;color:#0d9488">
+            🎉 HOÀN THÀNH BÀI LUYỆN TẬP!
+        </h2>
+
+        <div style="text-align:center;padding:25px">
+
+            <div style="font-size:45px">🏆</div>
+
+            <h2>Kết quả của bạn</h2>
+
+            <div style="font-size:32px;font-weight:bold;color:#2563eb">
+                ${score.toFixed(2)} / ${maxScore}
+            </div>
+
+            <p>
+                Tỉ lệ hoàn thành:
+                <b>${percent.toFixed(1)}%</b>
+            </p>
+
+            <p>
+                Bạn đã hoàn thành toàn bộ 30 câu hỏi.
+            </p>
+
+            <button class="submit-btn" onclick="restartQuiz()">
+                Làm lại từ đầu
+            </button>
+
+        </div>
+    `;
+}
+
+// =====================================================
+// LÀM LẠI
+// =====================================================
+
+function restartQuiz() {
+
+    current = 0;
+    score = 0;
+
+    renderQuestion();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// KHỞI ĐỘNG
+
+renderQuestion();
+
+</script>
+
+</body>
+</html>
